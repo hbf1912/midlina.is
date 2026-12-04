@@ -113,7 +113,7 @@ input[type=number]{width:6.5em;font:inherit;font-size:16px;padding:10px;border:1
     <legend>Tegund rekstrar</legend>
     <div class="seg" id="typ">
       <input type="radio" name="typ" id="t-fel" value="fel"><label for="t-fel">Félag eða samtök<span>Starfsmannafélög, félagasamtök</span></label>
-      <input type="radio" name="typ" id="t-hus" value="hus"><label for="t-hus">Húsfélag<span>Verð eftir fjölda íbúða</span></label>
+      <input type="radio" name="typ" id="t-hus" value="hus"><label for="t-hus">Húsfélag<span>Grunngjald og verð á íbúð</span></label>
       <input type="radio" name="typ" id="t-ein" value="ein"><label for="t-ein">Einyrki<span>Áhrifavaldar, verktakar</span></label>
       <input type="radio" name="typ" id="t-ehf" value="ehf" checked><label for="t-ehf">Einkahlutafélag<span>Lítil og meðalstór ehf.</span></label>
     </div>
@@ -220,7 +220,7 @@ const P=[
 ];
 // velta á ári: [bil, pakki, verð]
 const BAND={1:["undir 2 m.kr.","gru",21900],2:["2–5 m.kr.","gru",22900],3:["5–10 m.kr.","gru",23900],4:["10–15 m.kr.","lit",26900],5:["15–20 m.kr.","lit",27900],6:["20–40 m.kr.","lit",28900],7:["40–100 m.kr.","rek",36900],8:["100–200 m.kr.","rek",46900],9:["200–500 m.kr.","sto",67400],10:["yfir 500 m.kr."]};
-const SJALF=2500,HUSMIN=10900,NOVAT=2500,NOVATEIN=3500,NOVAT0=5000,FEL=15900,EIN={1:19900,2:20400,3:20900,4:21400,5:21400,6:21400,7:23900},LAUN=4500,FULL=4500,IBU=1100,IBUMIN=11900,IBUMAX=15900,VSK=.24;
+const SJALF=2500,HUSMIN=10900,NOVAT=2500,NOVATEIN=3500,NOVAT0=5000,FEL=15900,EIN={1:19900,2:20400,3:20900,4:21400,5:21400,6:21400,7:23900},LAUN=4500,FULL=4500,IBU=300,IBUGR=9900,IBUMAX=15900,VSK=.24;
 const FL=[["kas","Kassakerfi eða posar sem þarf að stemma við banka",6900],["net","Netverslun með greiðslumiðlun",6900],["bir","Birgðir eða vörulager",3500],["fle","Fleiri en ein starfsemi í sama félagi",3500],["bla","Bæði VSK-skyld og óskyld starfsemi",3500],["gja","Viðskipti í erlendum gjaldmiðlum",2500],["pap","Pappírskvittanir sem þarf að skanna",0]];
 const PAP=.2;
 const $=id=>document.getElementById(id);
@@ -233,8 +233,9 @@ $("fl").innerHTML=FL.map(f=>`<label class="tog"><input type="checkbox" data-fl="
 function calc(){
   const rows=[];let k,base,fra=false;
   if(S.typ==="hus"){
-    const raw=S.ibu*IBU,v=Math.min(IBUMAX,Math.max(IBUMIN,raw));
-    rows.push([`${S.ibu} íbúðir × ${fmt(IBU)} kr.`+(raw<IBUMIN?" (lágmark)":raw>IBUMAX?" (hámark)":""),v]);
+    const raw=IBUGR+S.ibu*IBU,v=Math.min(IBUMAX,raw);
+    rows.push(["Grunngjald húsfélags",IBUGR]);
+    rows.push([raw>IBUMAX?`${S.ibu} íbúðir (hámarksverð 15.900 kr.)`:`${S.ibu} íbúðir × ${fmt(IBU)} kr.`,v-IBUGR]);
     if(S.sjalf){const d=Math.min(SJALF,v-HUSMIN);if(d>0)rows.push(["Afsláttur: húsfélagið greiðir reikninga sjálft"+(d<SJALF?" (lágmarksverð 10.900 kr.)":""),-d]);}
     return {name:"Húsfélag",on:null,rows,total:rows.reduce((t,r)=>t+r[1],0),inc:["Innheimta húsgjalda","Greiðsla reikninga","Afstemming banka","Ársreikningur fyrir aðalfund"]};
   }
