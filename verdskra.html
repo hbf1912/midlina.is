@@ -119,6 +119,15 @@ input[type=number]{width:6.5em;font:inherit;font-size:16px;padding:10px;border:1
     </div>
   </fieldset>
 
+  <fieldset>
+    <legend>Þjónustuleið</legend>
+    <div class="seg" id="leid">
+      <input type="radio" name="leid" id="l-ask" value="ask" checked><label for="l-ask">Bókhald í áskrift<span>Við sjáum um bókhaldið</span></label>
+      <input type="radio" name="leid" id="l-ars" value="ars"><label for="l-ars">Aðeins ársreikningur<span>Þú færir bókhaldið sjálf(ur)</span></label>
+    </div>
+    <label class="tog hidden" id="g-dorm" style="margin-top:8px"><input type="checkbox" id="dorm"> Félagið er ekki í rekstri (engar hreyfingar á árinu)</label>
+  </fieldset>
+
   <fieldset id="g-ibu" class="hidden">
     <label class="lab" for="ibu">Fjöldi íbúða</label>
     <div class="row"><input type="range" id="ibu-r" min="2" max="80" value="12" aria-label="Fjöldi íbúða"><input type="number" id="ibu" min="1" max="500" value="12"></div>
@@ -151,7 +160,7 @@ input[type=number]{width:6.5em;font:inherit;font-size:16px;padding:10px;border:1
     <label class="tog" id="g-vsk"><input type="checkbox" id="vsk" checked> Starfsemin er virðisaukaskattsskyld (VSK-skil)</label>
     <label class="tog" id="g-sjalf"><input type="checkbox" id="sjalf"> Við sjáum sjálf um að greiða reikninga</label>
     <label class="tog" id="g-greid"><input type="checkbox" id="greid"> Bæta við greiðslu reikninga (2.500 kr. á mánuði)</label>
-    <label class="tog"><input type="checkbox" id="mvsk"> Sýna verð með virðisaukaskatti (24%)</label>
+    <label class="tog" id="g-mvsk"><input type="checkbox" id="mvsk"> Sýna verð með virðisaukaskatti (24%)</label>
   </fieldset>
 
   <fieldset id="g-fl">
@@ -221,12 +230,12 @@ const P=[
 ];
 // velta á ári: [bil, pakki, verð]
 const BAND={1:["undir 2 m.kr.","gru",21900],2:["2–5 m.kr.","gru",22900],3:["5–10 m.kr.","gru",23900],4:["10–15 m.kr.","lit",26900],5:["15–20 m.kr.","lit",27900],6:["20–40 m.kr.","lit",28900],7:["40–100 m.kr.","rek",36900],8:["100–200 m.kr.","rek",46900],9:["200–500 m.kr.","sto",67400],10:["yfir 500 m.kr."]};
-const SJALF=2500,HSJGR=8900,HSJ=200,HSJMAX=13400,NOVAT=2500,NOVATEIN=3500,NOVAT0=5000,FEL=15900,EIN={1:19900,2:20400,3:20900,4:21400,5:21400,6:21400,7:23900},LAUN=4500,FULL=4500,IBU=300,IBUGR=9900,IBUMAX=15900,VSK=.24;
+const ARSP={fel:49900,hus:49900,ein:{1:39900,2:39900,3:39900,4:49900,5:49900,6:49900,7:59900},ehf:{1:79900,2:79900,3:79900,4:94900,5:94900,6:94900,7:129900,8:139900,9:189900}},DORM=54900,SJALF=2500,HSJGR=8900,HSJ=200,HSJMAX=13400,NOVAT=2500,NOVATEIN=3500,NOVAT0=5000,FEL=15900,EIN={1:19900,2:20400,3:20900,4:21400,5:21400,6:21400,7:23900},LAUN=4500,FULL=4500,IBU=300,IBUGR=9900,IBUMAX=15900,VSK=.24;
 const FL=[["kas","Kassakerfi eða posar sem þarf að stemma við banka",6900],["net","Netverslun með greiðslumiðlun",6900],["bir","Birgðir eða vörulager",3500],["fle","Fleiri en ein starfsemi í sama félagi",3500],["bla","Bæði VSK-skyld og óskyld starfsemi",3500],["gja","Viðskipti í erlendum gjaldmiðlum",2500],["pap","Pappírskvittanir sem þarf að skanna",0]];
 const PAP=.2;
 const $=id=>document.getElementById(id);
 const fmt=n=>Math.round(n).toLocaleString("de-DE");
-const DEF={typ:"ehf",vel:6,lau:1,ibu:12,vsk:true,mvsk:false,sjalf:false,greid:false,fl:[]};
+const DEF={typ:"ehf",vel:6,lau:1,ibu:12,vsk:true,mvsk:false,sjalf:false,greid:false,leid:"ask",dorm:false,fl:[]};
 let S=JSON.parse(JSON.stringify(DEF));
 try{const s=JSON.parse(localStorage.getItem("midlina-verdskra2")||"null");if(s)S=Object.assign(S,s)}catch(e){}
 $("fl").innerHTML=FL.map(f=>`<label class="tog"><input type="checkbox" data-fl="${f[0]}"> ${f[1]}</label>`).join("");
@@ -276,6 +285,9 @@ function render(){
   const canGreid=!!(pk&&(S.typ==="ein"||S.typ==="ehf")&&!pk.inc.includes("Greiðsla reikninga"));
   $("g-greid").classList.toggle("hidden",!canGreid);
   if(!canGreid)S.greid=false;$("greid").checked=S.greid;
+  const ars=S.leid==="ars";
+  $("g-dorm").classList.toggle("hidden",!(ars&&S.typ==="ehf"));if(!(ars&&S.typ==="ehf"))S.dorm=false;$("dorm").checked=S.dorm;
+  if(ars){["g-lau","g-vsk","g-fl","g-sjalf","g-greid"].forEach(i=>$(i).classList.add("hidden"));$("g-vel").classList.toggle("hidden",!biz||S.dorm);$("g-mvsk").classList.remove("hidden");return renderArs(m,vl);}
   const r=calc(),out=$("out");
   out.classList.toggle("offer",r==="offer");
   if(r==="offer"){
@@ -300,10 +312,26 @@ function render(){
   $("inc").innerHTML=incl.map(x=>`<li>${x}</li>`).join("");
   mail(r.name+" – "+fmt(r.total)+" kr. á mánuði án vsk.");save();
 }
+function renderArs(m,vl){
+  const out=$("out");let price,name="Ársreikningur og skattframtal",inc;
+  if(S.typ==="fel"||S.typ==="hus"){price=ARSP[S.typ];inc=["Ársreikningur fyrir aðalfund","Yfirferð á bókhaldi ársins","Afstemming banka í árslok"];}
+  else if(S.typ==="ein"){price=ARSP.ein[S.vel];name="Skattframtal einyrkja";inc=["Rekstrarframtal og skattframtal","Yfirferð á bókhaldi ársins","Afstemming banka í árslok"];}
+  else if(S.dorm){price=DORM;name="Félag án starfsemi";inc=["Ársreikningur","Skattframtal félagsins"];}
+  else{price=ARSP.ehf[S.vel];inc=[S.vel>=9?"Fullur ársreikningur":"Ársreikningur","Skattframtal félagsins","Yfirferð á bókhaldi ársins","Afstemming banka í árslok"];}
+  $("lad").innerHTML="";
+  out.classList.toggle("offer",!price);
+  if(!price){$("pk").textContent=name;$("big").innerHTML="Sérsniðið tilboð";$("sub").textContent="Veltan er yfir mörkum verðskrárinnar. Við förum yfir reksturinn og gerum fast verð.";$("tbl").innerHTML="";$("inc").innerHTML=inc.map(x=>`<li>${x}</li>`).join("");mail(name+", tilboð");save();return}
+  $("pk").textContent=name;
+  $("big").innerHTML=`${fmt(price*m)} <small>kr. einu sinni á ári ${vl}</small>`;
+  $("sub").textContent="Gert er ráð fyrir að bókhaldið sé fært og afstemmt. Leiðréttingar og frágangur umfram það eru verðlögð sérstaklega.";
+  $("tbl").innerHTML=`<tr><td>${name}${S.typ==="ehf"&&!S.dorm||S.typ==="ein"?", velta "+BAND[S.vel][0]+" á ári":""}</td><td>${fmt(price*m)} kr.</td></tr>`;
+  $("inc").innerHTML=inc.map(x=>`<li>${x}</li>`).join("");
+  mail(name+" – "+fmt(price)+" kr. á ári án vsk.");save();
+}
 const VEL=[""].concat(Object.values(BAND).map(x=>x[0]));
 const TYP={fel:"Félag eða samtök",hus:"Húsfélag",ein:"Einyrki",ehf:"Einkahlutafélag"};
 function mail(s){
-  let b=`Tegund: ${TYP[S.typ]}\n`;
+  let b=`Tegund: ${TYP[S.typ]}\nÞjónustuleið: ${S.leid==="ars"?"Aðeins ársreikningur og skattframtal":"Bókhald í áskrift"}\n`;
   if(S.typ==="hus")b+=`Fjöldi íbúða: ${S.ibu}\n`;else b+=`Á launaskrá: ${S.lau}\n`;
   if(S.typ==="ein"||S.typ==="ehf"){b+=`Velta á ári: ${VEL[S.vel]}\nVSK-skyld: ${S.vsk?"já":"nei"}\n`;const f=FL.filter(x=>S.fl.includes(x[0])).map(x=>x[1]);if(f.length)b+=`Annað: ${f.join(", ")}\n`}
   if(S.sjalf)b+="Greiðir reikninga sjálf(ur): já\n";
@@ -316,7 +344,7 @@ function sync(){
   document.querySelector(`input[name=typ][value=${S.typ}]`).checked=true;
   document.querySelector(`input[name=vel][value="${S.vel}"]`).checked=true;
   $("ibu").value=S.ibu;$("ibu-r").value=Math.min(80,S.ibu);
-  $("lau").value=S.lau;$("mvsk").checked=S.mvsk;$("sjalf").checked=!!S.sjalf;$("greid").checked=!!S.greid;$("vsk").checked=S.vsk;
+  $("lau").value=S.lau;$("mvsk").checked=S.mvsk;$("sjalf").checked=!!S.sjalf;$("greid").checked=!!S.greid;document.querySelector(`input[name=leid][value=${S.leid||"ask"}]`).checked=true;$("dorm").checked=!!S.dorm;$("vsk").checked=S.vsk;
   document.querySelectorAll("[data-fl]").forEach(c=>c.checked=S.fl.includes(c.dataset.fl));
 }
 const num=(v,lo,hi)=>Math.min(hi,Math.max(lo,parseInt(v,10)||0));
@@ -329,6 +357,8 @@ document.querySelectorAll(".step button").forEach(b=>b.addEventListener("click",
 $("fl").addEventListener("change",e=>{const k=e.target.dataset.fl;if(!k)return;S.fl=e.target.checked?[...new Set([...S.fl,k])]:S.fl.filter(x=>x!==k);render()});
 $("vsk").addEventListener("change",e=>{S.vsk=e.target.checked;render()});
 $("mvsk").addEventListener("change",e=>{S.mvsk=e.target.checked;render()});
+$("leid").addEventListener("change",e=>{S.leid=e.target.value;render()});
+$("dorm").addEventListener("change",e=>{S.dorm=e.target.checked;render()});
 $("sjalf").addEventListener("change",e=>{S.sjalf=e.target.checked;render()});
 $("greid").addEventListener("change",e=>{S.greid=e.target.checked;render()});
 $("f").addEventListener("submit",e=>e.preventDefault());
