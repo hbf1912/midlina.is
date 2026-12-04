@@ -149,6 +149,7 @@ input[type=number]{width:6.5em;font:inherit;font-size:16px;padding:10px;border:1
   <fieldset>
     <legend>Annað</legend>
     <label class="tog" id="g-vsk"><input type="checkbox" id="vsk" checked> Starfsemin er virðisaukaskattsskyld (VSK-skil)</label>
+    <label class="tog" id="g-sjalf"><input type="checkbox" id="sjalf"> Við sjáum sjálf um að greiða reikninga</label>
     <label class="tog"><input type="checkbox" id="mvsk"> Sýna verð með virðisaukaskatti (24%)</label>
   </fieldset>
 
@@ -219,12 +220,12 @@ const P=[
 ];
 // velta á ári: [bil, pakki, verð]
 const BAND={1:["undir 2 m.kr.","gru",21900],2:["2–5 m.kr.","gru",22900],3:["5–10 m.kr.","gru",23900],4:["10–15 m.kr.","lit",26900],5:["15–20 m.kr.","lit",27900],6:["20–40 m.kr.","lit",28900],7:["40–100 m.kr.","rek",36900],8:["100–200 m.kr.","rek",46900],9:["200–500 m.kr.","sto",67400],10:["yfir 500 m.kr."]};
-const NOVAT=2500,NOVATEIN=3500,NOVAT0=5000,FEL=15900,EIN={1:19900,2:20400,3:20900,4:21400,5:21400,6:21400,7:23900},LAUN=4500,FULL=4500,IBU=1100,IBUMIN=11900,IBUMAX=15900,VSK=.24;
+const SJALF=2500,NOVAT=2500,NOVATEIN=3500,NOVAT0=5000,FEL=15900,EIN={1:19900,2:20400,3:20900,4:21400,5:21400,6:21400,7:23900},LAUN=4500,FULL=4500,IBU=1100,IBUMIN=11900,IBUMAX=15900,VSK=.24;
 const FL=[["kas","Kassakerfi eða posar sem þarf að stemma við banka",6900],["net","Netverslun með greiðslumiðlun",6900],["bir","Birgðir eða vörulager",3500],["fle","Fleiri en ein starfsemi í sama félagi",3500],["bla","Bæði VSK-skyld og óskyld starfsemi",3500],["gja","Viðskipti í erlendum gjaldmiðlum",2500],["pap","Pappírskvittanir sem þarf að skanna",0]];
 const PAP=.2;
 const $=id=>document.getElementById(id);
 const fmt=n=>Math.round(n).toLocaleString("de-DE");
-const DEF={typ:"ehf",vel:6,lau:1,ibu:12,vsk:true,mvsk:false,fl:[]};
+const DEF={typ:"ehf",vel:6,lau:1,ibu:12,vsk:true,mvsk:false,sjalf:false,fl:[]};
 let S=JSON.parse(JSON.stringify(DEF));
 try{const s=JSON.parse(localStorage.getItem("midlina-verdskra2")||"null");if(s)S=Object.assign(S,s)}catch(e){}
 $("fl").innerHTML=FL.map(f=>`<label class="tog"><input type="checkbox" data-fl="${f[0]}"> ${f[1]}</label>`).join("");
@@ -236,7 +237,7 @@ function calc(){
     rows.push([`${S.ibu} íbúðir × ${fmt(IBU)} kr.`+(raw<IBUMIN?" (lágmark)":raw>IBUMAX?" (hámark)":""),v]);
     return {name:"Húsfélag",on:null,rows,total:v,inc:["Innheimta og greiðsla reikninga","Afstemming banka","Ársreikningur fyrir aðalfund"]};
   }
-  if(S.typ==="fel"){k=P[0];rows.push(["Pakki: Félög",FEL]);if(S.lau>0)rows.push([`${S.lau} á launaskrá × ${fmt(LAUN)} kr.`,S.lau*LAUN]);}
+  if(S.typ==="fel"){k=P[0];rows.push(["Pakki: Félög",FEL]);if(S.lau>0)rows.push([`${S.lau} á launaskrá × ${fmt(LAUN)} kr.`,S.lau*LAUN]);if(S.sjalf)rows.push(["Afsláttur: viðskiptavinur greiðir reikninga sjálfur",-SJALF]);}
   else{
     if(S.vel>=10||S.lau>30||(S.typ==="ein"&&S.vel>=8))return "offer";
     if(S.typ==="ein"){k=P[1];base=EIN[S.vel];}else{const bd=BAND[S.vel];k=P.find(x=>x.id===bd[1]);base=bd[2];fra=!!bd[3];}
@@ -244,6 +245,7 @@ function calc(){
     if(S.lau>1)rows.push([`${S.lau-1} á launaskrá umfram einn × ${fmt(LAUN)} kr.`,(S.lau-1)*LAUN]);
     if(!S.vsk)rows.push(["Afsláttur: ekki VSK-skylt",-(S.typ==="ein"?NOVATEIN:NOVAT)]);
     if(!S.vsk&&S.lau<1)rows.push(["Afsláttur: ekki VSK-skylt og enginn á launaskrá",-NOVAT0]);
+    if(S.sjalf&&k.inc.includes("Greiðsla reikninga"))rows.push(["Afsláttur: viðskiptavinur greiðir reikninga sjálfur",-SJALF]);
     if(S.typ==="ehf"&&k.id==="rek"&&S.lau>3)rows.push(["Fullur ársreikningur (fleiri en 3 á launaskrá)",FULL]);
     let fx=0;
     for(const f of FL)if(S.fl.includes(f[0])&&f[2]){rows.push([f[1],f[2]]);fx+=f[2]}
@@ -263,6 +265,10 @@ function render(){
   $("g-fl").classList.toggle("hidden",!biz);
   if(!biz)S.vsk=false;
   $("vsk").checked=S.vsk;
+  const pk=S.typ==="hus"?null:S.typ==="fel"?P[0]:S.typ==="ein"?P[1]:P.find(x=>x.id===(BAND[S.vel]||[])[1]);
+  const canSjalf=!!(pk&&pk.inc.includes("Greiðsla reikninga"));
+  $("g-sjalf").classList.toggle("hidden",!canSjalf);
+  if(!canSjalf)S.sjalf=false;$("sjalf").checked=S.sjalf;
   const r=calc(),out=$("out");
   out.classList.toggle("offer",r==="offer");
   if(r==="offer"){
@@ -281,7 +287,7 @@ function render(){
   let h=r.rows.map(x=>`<tr><td>${x[0]}</td><td>${fmt(x[1]*m)} kr.</td></tr>`).join("");
   h=h.replace(/>-([\d.]+) kr\./g,">−$1 kr.");h+=`<tr class="tot"><td>Samtals á mánuði</td><td>${fmt(r.total*m)} kr.</td></tr>`;
   $("tbl").innerHTML=h;
-  let incl=r.inc.filter(x=>!(x==="Laun fyrir 1"&&S.lau<1)&&!(x==="VSK-skil"&&!S.vsk&&S.typ!=="fel"&&S.typ!=="hus")).map(x=>x==="Laun fyrir 1"?`Laun fyrir ${S.lau}`:x);
+  let incl=r.inc.filter(x=>!(x==="Laun fyrir 1"&&S.lau<1)&&!(x==="VSK-skil"&&!S.vsk&&S.typ!=="fel"&&S.typ!=="hus")&&!(x==="Greiðsla reikninga"&&S.sjalf)).map(x=>x==="Laun fyrir 1"?`Laun fyrir ${S.lau}`:x);
   if(S.typ==="fel"&&S.lau>0)incl.splice(1,0,`Laun fyrir ${S.lau}`);
   $("inc").innerHTML=incl.map(x=>`<li>${x}</li>`).join("");
   mail(r.name+" – "+fmt(r.total)+" kr. á mánuði án vsk.");save();
@@ -292,6 +298,7 @@ function mail(s){
   let b=`Tegund: ${TYP[S.typ]}\n`;
   if(S.typ==="hus")b+=`Fjöldi íbúða: ${S.ibu}\n`;else b+=`Á launaskrá: ${S.lau}\n`;
   if(S.typ==="ein"||S.typ==="ehf"){b+=`Velta á ári: ${VEL[S.vel]}\nVSK-skyld: ${S.vsk?"já":"nei"}\n`;const f=FL.filter(x=>S.fl.includes(x[0])).map(x=>x[1]);if(f.length)b+=`Annað: ${f.join(", ")}\n`}
+  if(S.sjalf)b+="Greiðir reikninga sjálf(ur): já\n";
   const t=$("erindi");if(t&&!t.dataset.edited){t.value="Ég óska eftir tilboði í bókhaldsþjónustu.\n\nNiðurstaða reiknivélar: "+s+"\n"+b}
   $("efni").value="Tilboðsbeiðni: "+s;
 }
@@ -300,7 +307,7 @@ function sync(){
   document.querySelector(`input[name=typ][value=${S.typ}]`).checked=true;
   document.querySelector(`input[name=vel][value="${S.vel}"]`).checked=true;
   $("ibu").value=S.ibu;$("ibu-r").value=Math.min(80,S.ibu);
-  $("lau").value=S.lau;$("mvsk").checked=S.mvsk;$("vsk").checked=S.vsk;
+  $("lau").value=S.lau;$("mvsk").checked=S.mvsk;$("sjalf").checked=!!S.sjalf;$("vsk").checked=S.vsk;
   document.querySelectorAll("[data-fl]").forEach(c=>c.checked=S.fl.includes(c.dataset.fl));
 }
 const num=(v,lo,hi)=>Math.min(hi,Math.max(lo,parseInt(v,10)||0));
@@ -313,6 +320,7 @@ document.querySelectorAll(".step button").forEach(b=>b.addEventListener("click",
 $("fl").addEventListener("change",e=>{const k=e.target.dataset.fl;if(!k)return;S.fl=e.target.checked?[...new Set([...S.fl,k])]:S.fl.filter(x=>x!==k);render()});
 $("vsk").addEventListener("change",e=>{S.vsk=e.target.checked;render()});
 $("mvsk").addEventListener("change",e=>{S.mvsk=e.target.checked;render()});
+$("sjalf").addEventListener("change",e=>{S.sjalf=e.target.checked;render()});
 $("f").addEventListener("submit",e=>e.preventDefault());
 $("reset").addEventListener("click",()=>{S=JSON.parse(JSON.stringify(DEF));sync();render()});
 $("erindi").addEventListener("input",e=>{e.target.dataset.edited="1"});
