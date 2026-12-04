@@ -25,3 +25,9 @@ Hladdu upp nýrri mynd með sama nafni (`heidur.jpg`) í gegnum **Add file → U
 ## Formið
 
 Formið sendir fyrirspurnir á heidur@midlina.is í gegnum Web3Forms. Aðgangslykillinn er í `index.html`, í línunni `name="access_key"`.
+
+## Verðskrá
+
+- `verdskra.html` – verðskrársíðan með reiknivél fyrir bókhaldsþjónustu.
+- Verðin eru í línunum sem byrja á `const BAND=` (ehf. eftir árlegri veltu), `EIN=` (einyrkjar) og `FEL=` (félög) neðst í skránni.
+- „Óska eftir tilboði“ fyllir út formið neðst á síðunni, sem sendir á heidur@midlina.is í gegnum Web3Forms eins og formið á forsíðunni.

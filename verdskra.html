@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verðskrá – Miðlína</title>
+<meta name="description" content="Verðskrá Miðlínu fyrir bókhaldsþjónustu. Reiknaðu mánaðarverðið fyrir þinn rekstur. Ársreikningur og skattframtal eru innifalin.">
+<meta property="og:title" content="Verðskrá – Miðlína">
+<meta property="og:description" content="Reiknaðu verð á bókhaldsþjónustu fyrir þinn rekstur. Ársreikningur og skattframtal innifalin.">
+<meta property="og:url" content="https://midlina.is/verdskra.html">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#2E3233;background:#FFFFFF;overflow-x:clip}
+a{color:#1F3A5F}a:hover{color:#14263F}
+input:focus,textarea:focus{outline:2px solid #3D7EA6;outline-offset:1px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:24px;padding-right:24px}
+.sec{padding-top:72px;padding-bottom:72px}
+h1{margin:0;font-size:48px;line-height:1.08;font-weight:700;letter-spacing:-.02em}
+h2{margin:0;font-size:34px;font-weight:700;letter-spacing:-.01em}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#2F6A8F}
+.lead{margin:0;max-width:640px;font-size:18px;line-height:1.6;color:#5C6658}
+.nav a.cur{font-weight:600;color:#2F6A8F}
+/* reiknivél */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.panel{background:#FFFFFF;border:1px solid #E3E6EA;border-radius:16px;padding:28px}
+fieldset{border:0;margin:0 0 24px;padding:0}
+legend,.lab{font-weight:600;font-size:16px;margin-bottom:10px;padding:0;display:block}
+.hint{color:#5C6658;font-size:14px;margin:-4px 0 10px;line-height:1.5}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{display:block;min-height:56px;padding:10px 12px;border:1px solid #D9DDE1;border-radius:10px;cursor:pointer;font-weight:600;line-height:1.25;background:#FFFFFF}
+.seg label span{display:block;font-weight:400;font-size:13px;color:#5C6658;margin-top:2px}
+.seg input:checked+label{border-color:#3D7EA6;background:#EEF5F9;box-shadow:inset 0 0 0 1px #3D7EA6}
+.seg input:focus-visible+label{outline:2px solid #3D7EA6;outline-offset:2px}
+.seg4{grid-template-columns:repeat(auto-fill,minmax(8.2em,1fr))}
+.seg4 label{min-height:46px;display:flex;align-items:center}
+.row{display:flex;align-items:center;gap:14px}
+input[type=range]{flex:1;accent-color:#3D7EA6;height:44px}
+input[type=number]{width:6.5em;font:inherit;font-size:16px;padding:10px;border:1px solid #C9CED3;border-radius:10px;background:#FFFFFF;color:#2E3233;text-align:right}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:46px;height:46px;border:1px solid #C9CED3;border-radius:10px;background:#FFFFFF;color:#2E3233;font:inherit;font-size:20px;cursor:pointer}
+.step button:hover{border-color:#3D7EA6}
+.tog{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-size:15px;line-height:1.4}
+.tog input{width:20px;height:20px;accent-color:#3D7EA6;flex:none}
+.hidden{display:none}
+.reset{border:0;background:none;color:#2F6A8F;font:inherit;font-weight:600;padding:10px 0;cursor:pointer;text-decoration:underline}
+.res{position:sticky;top:16px}
+.out{background:#F3F4F1;border-radius:16px;padding:28px;border:1px solid #E3E6EA}
+.pk{font-size:16px;font-weight:600;color:#2F6A8F;margin:0}
+.big{font-weight:300;font-size:clamp(44px,6vw,68px);line-height:1;letter-spacing:-.03em;margin:8px 0 6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.big small{font-size:17px;font-weight:500;letter-spacing:0;color:#5C6658}
+.sub{color:#5C6658;margin:0 0 20px;font-size:15px;line-height:1.5}
+.lad{display:grid;gap:6px;margin:0 0 20px}
+.lr{display:grid;grid-template-columns:7.2em minmax(0,1fr) 5.4em;align-items:center;gap:10px;font-size:14px;color:#5C6658}
+.lr b{display:block;height:4px;border-radius:3px;background:#D3D8DC;transition:all .35s ease}
+.lr.on{color:#2E3233;font-weight:600}
+.lr.on b{height:10px;background:#3D7EA6}
+.lr .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.out table{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:6px}
+.out td{padding:8px 0;border-top:1px solid #D9DDE1;line-height:1.4}
+.out td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding-left:12px}
+.out tr.tot td{font-weight:600;border-top:2px solid #2E3233}
+.inc{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px}
+.inc li{padding-left:22px;position:relative}
+.inc li::before{content:"";position:absolute;left:2px;top:.68em;width:11px;height:3px;border-radius:2px;background:#3D7EA6}
+.cta{margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:10px;background:#2E3233;color:#FFFFFF;font-weight:600;font-size:16px;text-decoration:none;border:none;font-family:inherit;cursor:pointer}
+.btn:hover{color:#FFFFFF;background:#1d2021}
+.note{font-size:13px;color:#5C6658;margin:14px 0 0;line-height:1.5}
+.offer .big{font-size:clamp(32px,4.4vw,44px);white-space:normal}
+/* annað */
+.cards{display:flex;flex-wrap:wrap;gap:24px}
+.card{flex:1 1 300px;border:1px solid #E3E6EA;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:12px;background:#FFFFFF}
+.card h3{margin:0;font-size:20px;font-weight:600}
+.card p,.card li{margin:0;font-size:15px;line-height:1.6;color:#5C6658}
+.card ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.bar{height:4px;width:40px;background:#3D7EA6;border-radius:2px}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld label{font-size:14px;font-weight:500}
+.fld input,.fld textarea{border:1px solid #C9CED3;border-radius:10px;padding:0 14px;font-size:16px;font-family:inherit;color:#2E3233}
+.fld input{height:48px}
+.fld textarea{padding:12px 14px;resize:vertical;line-height:1.5}
+@media (max-width:820px){.calc{grid-template-columns:minmax(0,1fr)}.res{position:static}}
+@media (max-width:640px){h1{font-size:36px}h2{font-size:28px}.sec{padding-top:52px;padding-bottom:52px}.nav{gap:16px !important}.nav a.lnk{display:none}.panel,.out{padding:20px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header style="border-bottom:1px solid #E3E6EA"><div style="max-width:1120px;margin:0 auto;padding:18px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+<a href="/" style="text-decoration:none" aria-label="Miðlína, forsíða"><div style="display:flex;align-items:center;gap:10px"><svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><line x1="16" y1="17" x2="48" y2="17" stroke="#2E3233" stroke-width="6" stroke-linecap="round"/><line x1="5" y1="32" x2="59" y2="32" stroke="#3D7EA6" stroke-width="6" stroke-linecap="round"/><line x1="16" y1="47" x2="48" y2="47" stroke="#2E3233" stroke-width="6" stroke-linecap="round"/></svg><div style="display:flex;flex-direction:column;gap:4px"><div style="font-weight:600;font-size:24px;line-height:1;color:#2E3233;letter-spacing:-0.01em">Miðlína</div><div style="font-weight:500;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:#5C6658">Fjármálaþjónusta</div></div></div></a>
+<nav class="nav" aria-label="Aðalvalmynd" style="display:flex;flex-wrap:wrap;align-items:center;gap:28px;font-size:15px"><a class="lnk" href="/#thjonusta" style="color:#2E3233;text-decoration:none">Þjónusta</a><a class="lnk" href="/#fyrir-hverja" style="color:#2E3233;text-decoration:none">Fyrir hverja</a><a class="lnk cur" href="verdskra.html" aria-current="page" style="text-decoration:none">Verðskrá</a><a class="lnk" href="/#um" style="color:#2E3233;text-decoration:none">Um Miðlínu</a><a href="#tilbod" style="display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:10px;background:#2E3233;color:#FFFFFF;text-decoration:none;font-weight:500">Hafa samband</a></nav>
+</div></header>
+
+<main>
+<section style="background:#F3F4F1"><div class="wrap" style="padding-top:56px;padding-bottom:40px;display:flex;flex-direction:column;gap:16px">
+<div class="eyebrow">Verðskrá</div>
+<h1>Hvað kostar bókhaldið?</h1>
+<p class="lead">Fast mánaðarverð þar sem ársreikningur og skattframtal eru innifalin. Veldu tegund rekstrar, veltu og fjölda á launaskrá og sjáðu verðið strax.</p>
+</div></section>
+
+<section style="background:#F3F4F1"><div class="wrap" style="padding-bottom:72px">
+<div class="calc">
+<form class="panel" id="f" autocomplete="off">
+  <fieldset>
+    <legend>Tegund rekstrar</legend>
+    <div class="seg" id="typ">
+      <input type="radio" name="typ" id="t-fel" value="fel"><label for="t-fel">Félag eða samtök<span>Starfsmannafélög, félagasamtök</span></label>
+      <input type="radio" name="typ" id="t-hus" value="hus"><label for="t-hus">Húsfélag<span>Verð eftir fjölda íbúða</span></label>
+      <input type="radio" name="typ" id="t-ein" value="ein"><label for="t-ein">Einyrki<span>Áhrifavaldar, verktakar</span></label>
+      <input type="radio" name="typ" id="t-ehf" value="ehf" checked><label for="t-ehf">Einkahlutafélag<span>Lítil og meðalstór ehf.</span></label>
+    </div>
+  </fieldset>
+
+  <fieldset id="g-ibu" class="hidden">
+    <label class="lab" for="ibu">Fjöldi íbúða</label>
+    <div class="row"><input type="range" id="ibu-r" min="2" max="80" value="12" aria-label="Fjöldi íbúða"><input type="number" id="ibu" min="1" max="500" value="12"></div>
+  </fieldset>
+
+  <fieldset id="g-vel">
+    <legend>Velta á ári</legend>
+    <p class="hint">Heildarvelta síðasta árs eða áætluð velta, án virðisaukaskatts.</p>
+    <div class="seg seg4" id="vel">
+      <input type="radio" name="vel" id="v1" value="1"><label for="v1">Undir 2 m.kr.</label>
+      <input type="radio" name="vel" id="v2" value="2"><label for="v2">2–5 m.kr.</label>
+      <input type="radio" name="vel" id="v3" value="3"><label for="v3">5–10 m.kr.</label>
+      <input type="radio" name="vel" id="v4" value="4"><label for="v4">10–15 m.kr.</label>
+      <input type="radio" name="vel" id="v5" value="5"><label for="v5">15–20 m.kr.</label>
+      <input type="radio" name="vel" id="v6" value="6" checked><label for="v6">20–40 m.kr.</label>
+      <input type="radio" name="vel" id="v7" value="7"><label for="v7">40–100 m.kr.</label>
+      <input type="radio" name="vel" id="v8" value="8"><label for="v8">100–200 m.kr.</label>
+      <input type="radio" name="vel" id="v9" value="9"><label for="v9">200–500 m.kr.</label>
+      <input type="radio" name="vel" id="v10" value="10"><label for="v10">Yfir 500 m.kr.</label>
+    </div>
+  </fieldset>
+
+  <fieldset id="g-lau">
+    <label class="lab" for="lau">Launþegar</label>
+    <div class="step"><button type="button" data-d="-1" aria-label="Fækka launþegum">−</button><input type="number" id="lau" min="0" max="200" value="2"><button type="button" data-d="1" aria-label="Fjölga launþegum">+</button></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Annað</legend>
+    <label class="tog" id="g-vsk"><input type="checkbox" id="vsk" checked> Starfsemin er virðisaukaskattsskyld (VSK-skil)</label>
+    <label class="tog"><input type="checkbox" id="mvsk"> Sýna verð með virðisaukaskatti (24%)</label>
+  </fieldset>
+
+  <fieldset id="g-fl">
+    <legend>Það sem eykur vinnuna</legend>
+    <p class="hint">Hakaðu við það sem á við. Hvert atriði eykur vinnuna og bætist við mánaðarverðið.</p>
+    <div id="fl"></div>
+  </fieldset>
+  <button type="button" class="reset" id="reset">Byrja upp á nýtt</button>
+</form>
+<section class="res" aria-live="polite">
+  <div class="out" id="out">
+    <p class="pk" id="pk">Lítill rekstur</p>
+    <p class="big" id="big">33.400 <small>kr. á mánuði</small></p>
+    <p class="sub" id="sub"></p>
+    <div class="lad" id="lad" aria-hidden="true"></div>
+    <table id="tbl"></table>
+    <ul class="inc" id="inc"></ul>
+    <div class="cta"><a class="btn" id="mail" href="#tilbod">Óska eftir tilboði</a></div>
+    <p class="note"><b>Ekki innifalið:</b> vinna vegna fyrri tímabila og kostnaður vegna bókhaldskerfa (t.d. áskrift að Payday, DK, Reglu eða Business Central).</p>
+    <p class="note">Verðin eru áætlun án virðisaukaskatts, ekki bindandi tilboð. Endanlegt verð er staðfest í þjónustusamningi.</p>
+  </div>
+</section>
+</div>
+</div></section>
+
+<section><div class="wrap sec" style="display:flex;flex-direction:column;gap:32px">
+<h2>Önnur þjónusta</h2>
+<div class="cards">
+<div class="card"><div class="bar"></div><h3>Fjármálastjóri til leigu</h3><p>Reyndur fjármálastjóri í hlutastarfi eða tímabundinni afleysingu. Verð fer eftir umfangi og er samið um fast mánaðargjald.</p></div>
+<div class="card"><div class="bar"></div><h3>Afmörkuð verkefni</h3><p>Innleiðing fjárhagskerfa, ferlaumbætur og uppbygging stjórnendaskýrslna. Fast verð fyrir hvern áfanga eftir greiningu.</p></div>
+<div class="card"><div class="bar"></div><h3>Skilmálar</h3><ul><li>Verð eru án virðisaukaskatts.</li><li>Ársreikningur og skattframtal eru innifalin í mánaðarverðinu.</li><li>Vinna umfram pakka er alltaf borin undir þig fyrst.</li></ul></div>
+</div>
+</div></section>
+
+<section id="tilbod" style="background:#F3F4F1"><div class="wrap sec" style="display:flex;flex-wrap:wrap;gap:56px">
+<div style="flex:1 1 320px;display:flex;flex-direction:column;gap:20px"><h2>Óska eftir tilboði</h2><p class="lead" style="font-size:17px">Niðurstaðan úr reiknivélinni fylgir með. Þú getur bætt við upplýsingum og við svörum með föstu tilboði.</p><div style="display:flex;flex-direction:column;gap:10px;font-size:17px"><a href="mailto:heidur@midlina.is" style="color:#2E3233">heidur@midlina.is</a><a href="tel:+3548699266" style="color:#2E3233">869-9266</a></div></div>
+<form action="https://api.web3forms.com/submit" method="POST" style="flex:999 1 420px;background:#FFFFFF;border:1px solid #E3E6EA;border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:18px">
+<input type="hidden" name="access_key" value="b25ce73b-7c12-4f93-ac64-100f8727aee4">
+<input type="hidden" name="subject" id="efni" value="Tilboðsbeiðni af verðskrá midlina.is">
+<input type="hidden" name="from_name" value="midlina.is – verðskrá">
+<input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+<div class="fld"><label for="nafn">Nafn</label><input id="nafn" name="nafn" type="text" required autocomplete="name"></div>
+<div class="fld"><label for="fyrirtaeki">Fyrirtæki eða félag</label><input id="fyrirtaeki" name="fyrirtaeki" type="text" autocomplete="organization"></div>
+<div class="fld"><label for="netfang">Netfang</label><input id="netfang" name="email" type="email" required autocomplete="email"></div>
+<div class="fld"><label for="erindi">Erindi</label><textarea id="erindi" name="erindi" rows="8" required></textarea></div>
+<button type="submit" class="btn" style="align-self:flex-start">Senda</button>
+</form>
+</div></section>
+</main>
+
+<footer style="border-top:1px solid #E3E6EA"><div style="max-width:1120px;margin:0 auto;padding:28px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px"><div style="display:flex;align-items:center;gap:8px"><svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><line x1="16" y1="17" x2="48" y2="17" stroke="#2E3233" stroke-width="6" stroke-linecap="round"/><line x1="5" y1="32" x2="59" y2="32" stroke="#3D7EA6" stroke-width="6" stroke-linecap="round"/><line x1="16" y1="47" x2="48" y2="47" stroke="#2E3233" stroke-width="6" stroke-linecap="round"/></svg><div style="display:flex;flex-direction:column;gap:4px"><div style="font-weight:600;font-size:20px;line-height:1;letter-spacing:-0.01em">Miðlína</div><div style="font-weight:500;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:#5C6658">Fjármálaþjónusta</div></div></div><div style="font-size:13px;color:#5C6658">Miðlína ehf. · kt. 571126-0790</div></div></footer>
+
+<script>
+{
+const P=[
+  {id:"fel",n:"Félög",inc:["Allt að 20 færslur á mánuði","Greiðsla reikninga","Afstemming banka","Ársreikningur fyrir aðalfund"]},
+  {id:"ein",n:"Einyrki",inc:["Allt að 30 fylgiskjöl á mánuði","VSK-skil","Afstemming banka","Laun fyrir 1","Skattframtal"]},
+  {id:"gru",n:"Grunnur",inc:["Allt að 30 fylgiskjöl á mánuði","VSK-skil","Afstemming banka","Laun fyrir 1","Ársreikningur og skattframtal"]},
+  {id:"lit",n:"Lítill rekstur",inc:["Allt að 80 fylgiskjöl á mánuði","VSK-skil","Laun fyrir 1","Greiðsla reikninga","Mánaðaryfirlit","Ársreikningur og skattframtal"]},
+  {id:"rek",n:"Rekstur+",inc:["Allt að 200 fylgiskjöl á mánuði","VSK-skil","Laun fyrir 1","Greiðsla reikninga","Mánaðaruppgjör og rýni","Ársreikningur og skattframtal"]},
+  {id:"sto",n:"Stærri rekstur",inc:["Fylgiskjöl eftir samkomulagi","VSK-skil","Laun fyrir 1","Greiðsla reikninga","Mánaðaruppgjör og rýni","Fullur ársreikningur og skattframtal"]}
+];
+// velta á ári: [bil, pakki, verð]
+const BAND={1:["undir 2 m.kr.","gru",21900],2:["2–5 m.kr.","gru",22900],3:["5–10 m.kr.","gru",23900],4:["10–15 m.kr.","lit",26900],5:["15–20 m.kr.","lit",27900],6:["20–40 m.kr.","lit",28900],7:["40–100 m.kr.","rek",36900],8:["100–200 m.kr.","rek",46900],9:["200–500 m.kr.","sto",67400],10:["yfir 500 m.kr."]};
+const NOVAT=2500,NOVATEIN=3500,NOVAT0=5000,FEL=15900,EIN={1:19900,2:20400,3:20900,4:21400,5:21400,6:21400,7:23900},LAUN=4500,FULL=4500,IBU=1100,IBUMIN=11900,IBUMAX=15900,VSK=.24;
+const FL=[["kas","Kassakerfi eða posar sem þarf að stemma við banka",6900],["net","Netverslun með greiðslumiðlun",6900],["bir","Birgðir eða vörulager",3500],["fle","Fleiri en ein starfsemi í sama félagi",3500],["bla","Bæði VSK-skyld og óskyld starfsemi",3500],["gja","Viðskipti í erlendum gjaldmiðlum",2500],["pap","Pappírskvittanir sem þarf að skanna",0]];
+const PAP=.2;
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString("de-DE");
+const DEF={typ:"ehf",vel:6,lau:2,ibu:12,vsk:true,mvsk:false,fl:[]};
+let S=JSON.parse(JSON.stringify(DEF));
+try{const s=JSON.parse(localStorage.getItem("midlina-verdskra")||"null");if(s)S=Object.assign(S,s)}catch(e){}
+$("fl").innerHTML=FL.map(f=>`<label class="tog"><input type="checkbox" data-fl="${f[0]}"> ${f[1]}</label>`).join("");
+
+function calc(){
+  const rows=[];let k,base,fra=false;
+  if(S.typ==="hus"){
+    const raw=S.ibu*IBU,v=Math.min(IBUMAX,Math.max(IBUMIN,raw));
+    rows.push([`${S.ibu} íbúðir × ${fmt(IBU)} kr.`+(raw<IBUMIN?" (lágmark)":raw>IBUMAX?" (hámark)":""),v]);
+    return {name:"Húsfélag",on:null,rows,total:v,inc:["Innheimta og greiðsla reikninga","Afstemming banka","Ársreikningur fyrir aðalfund"]};
+  }
+  if(S.typ==="fel"){k=P[0];rows.push(["Pakki: Félög",FEL]);if(S.lau>0)rows.push([`${S.lau} á launaskrá × ${fmt(LAUN)} kr.`,S.lau*LAUN]);}
+  else{
+    if(S.vel>=10||S.lau>30||(S.typ==="ein"&&S.vel>=8))return "offer";
+    if(S.typ==="ein"){k=P[1];base=EIN[S.vel];}else{const bd=BAND[S.vel];k=P.find(x=>x.id===bd[1]);base=bd[2];fra=!!bd[3];}
+    rows.push([`Pakki: ${k.n}, velta ${BAND[S.vel][0]} á ári`,base]);
+    if(S.lau>1)rows.push([`${S.lau-1} á launaskrá umfram einn × ${fmt(LAUN)} kr.`,(S.lau-1)*LAUN]);
+    if(!S.vsk)rows.push(["Afsláttur: ekki VSK-skylt",-(S.typ==="ein"?NOVATEIN:NOVAT)]);
+    if(!S.vsk&&S.lau<1)rows.push(["Afsláttur: ekki VSK-skylt og enginn á launaskrá",-NOVAT0]);
+    if(S.typ==="ehf"&&k.id==="rek"&&S.lau>3)rows.push(["Fullur ársreikningur (fleiri en 3 á launaskrá)",FULL]);
+    let fx=0;
+    for(const f of FL)if(S.fl.includes(f[0])&&f[2]){rows.push([f[1],f[2]]);fx+=f[2]}
+    if(S.fl.includes("pap"))rows.push(["Pappírskvittanir (+20% á pakka)",Math.round(base*PAP/100)*100]);
+  }
+  const total=rows.reduce((t,r)=>t+r[1],0);
+  return {name:k.n,on:k.id,rows,total,inc:k.inc,fra};
+}
+
+function render(){
+  const m=S.mvsk?1+VSK:1,vl=S.mvsk?"með vsk.":"án vsk.";
+  const biz=S.typ==="ein"||S.typ==="ehf";
+  $("g-ibu").classList.toggle("hidden",S.typ!=="hus");
+  $("g-vel").classList.toggle("hidden",!biz);
+    $("g-lau").classList.toggle("hidden",S.typ==="hus");
+  $("g-vsk").classList.toggle("hidden",!biz);
+  $("g-fl").classList.toggle("hidden",!biz);
+  if(!biz)S.vsk=false;
+  $("vsk").checked=S.vsk;
+  const r=calc(),out=$("out");
+  out.classList.toggle("offer",r==="offer");
+  if(r==="offer"){
+    $("pk").textContent="Umfangsmeiri rekstur";
+    $("big").innerHTML="Sérsniðið tilboð";
+    $("sub").textContent=S.lau>30?"Yfir 30 á launaskrá. Við förum yfir reksturinn og gerum fast verð.":"Veltan er yfir mörkum pakkanna. Við förum yfir reksturinn og gerum fast verð.";
+    $("lad").innerHTML="";$("tbl").innerHTML="";
+    $("inc").innerHTML=["Fast mánaðarverð eftir umfangi","Laun eftir fjölda","Ársreikningur og skattframtal innifalin"].map(x=>`<li>${x}</li>`).join("");
+    mail("Umfangsmeiri rekstur");save();return;
+  }
+  $("pk").textContent=r.name;
+  $("big").innerHTML=`${r.fra?"<small>frá</small> ":""}${fmt(r.total*m)} <small>kr. á mánuði ${vl}</small>`;
+  $("sub").textContent=`${fmt(r.total*12*m)} kr. á ári ${vl}, allt innifalið`+(S.mvsk?"":` · ${fmt(r.total*(1+VSK))} kr. á mánuði með vsk.`);
+  const L=Object.keys(BAND).filter(v=>BAND[v][2]).map(v=>({v:+v,n:BAND[v][0],p:BAND[v][2]})),mx=L[L.length-1].p;
+  $("lad").innerHTML=S.typ==="ehf"?L.map(k=>`<div class="lr${k.v===S.vel?" on":""}"><span>${k.n}</span><b style="width:${Math.max(6,k.p/mx*100)}%"></b><span class="v">${fmt(k.p*m)}</span></div>`).join(""):"";
+  let h=r.rows.map(x=>`<tr><td>${x[0]}</td><td>${fmt(x[1]*m)} kr.</td></tr>`).join("");
+  h=h.replace(/>-([\d.]+) kr\./g,">−$1 kr.");h+=`<tr class="tot"><td>Samtals á mánuði</td><td>${fmt(r.total*m)} kr.</td></tr>`;
+  $("tbl").innerHTML=h;
+  let incl=r.inc.filter(x=>!(x==="Laun fyrir 1"&&S.lau<1)&&!(x==="VSK-skil"&&!S.vsk&&S.typ!=="fel"&&S.typ!=="hus")).map(x=>x==="Laun fyrir 1"?`Laun fyrir ${S.lau}`:x);
+  if(S.typ==="fel"&&S.lau>0)incl.splice(1,0,`Laun fyrir ${S.lau}`);
+  $("inc").innerHTML=incl.map(x=>`<li>${x}</li>`).join("");
+  mail(r.name+" – "+fmt(r.total)+" kr. á mánuði án vsk.");save();
+}
+const VEL=[""].concat(Object.values(BAND).map(x=>x[0]));
+const TYP={fel:"Félag eða samtök",hus:"Húsfélag",ein:"Einyrki",ehf:"Einkahlutafélag"};
+function mail(s){
+  let b=`Tegund: ${TYP[S.typ]}\n`;
+  if(S.typ==="hus")b+=`Fjöldi íbúða: ${S.ibu}\n`;else b+=`Á launaskrá: ${S.lau}\n`;
+  if(S.typ==="ein"||S.typ==="ehf"){b+=`Velta á ári: ${VEL[S.vel]}\nVSK-skyld: ${S.vsk?"já":"nei"}\n`;const f=FL.filter(x=>S.fl.includes(x[0])).map(x=>x[1]);if(f.length)b+=`Annað: ${f.join(", ")}\n`}
+  const t=$("erindi");if(t&&!t.dataset.edited){t.value="Ég óska eftir tilboði í bókhaldsþjónustu.\n\nNiðurstaða reiknivélar: "+s+"\n"+b}
+  $("efni").value="Tilboðsbeiðni: "+s;
+}
+function save(){try{localStorage.setItem("midlina-verdskra",JSON.stringify(S))}catch(e){}}
+function sync(){
+  document.querySelector(`input[name=typ][value=${S.typ}]`).checked=true;
+  document.querySelector(`input[name=vel][value="${S.vel}"]`).checked=true;
+  $("ibu").value=S.ibu;$("ibu-r").value=Math.min(80,S.ibu);
+  $("lau").value=S.lau;$("mvsk").checked=S.mvsk;$("vsk").checked=S.vsk;
+  document.querySelectorAll("[data-fl]").forEach(c=>c.checked=S.fl.includes(c.dataset.fl));
+}
+const num=(v,lo,hi)=>Math.min(hi,Math.max(lo,parseInt(v,10)||0));
+$("typ").addEventListener("change",e=>{S.typ=e.target.value;if(S.typ==="ein"||S.typ==="ehf")S.vsk=true;if(S.typ==="ein"){S.lau=0;S.vel=Math.min(S.vel,7)}if(S.typ==="fel")S.lau=0;sync();render()});
+$("vel").addEventListener("change",e=>{S.vel=+e.target.value;render()});
+$("ibu-r").addEventListener("input",e=>{S.ibu=+e.target.value;$("ibu").value=S.ibu;render()});
+$("ibu").addEventListener("input",e=>{S.ibu=num(e.target.value,1,500);$("ibu-r").value=Math.min(80,S.ibu);render()});
+$("lau").addEventListener("input",e=>{S.lau=num(e.target.value,0,200);render()});
+document.querySelectorAll(".step button").forEach(b=>b.addEventListener("click",()=>{S.lau=num(S.lau+ +b.dataset.d,0,200);$("lau").value=S.lau;render()}));
+$("fl").addEventListener("change",e=>{const k=e.target.dataset.fl;if(!k)return;S.fl=e.target.checked?[...new Set([...S.fl,k])]:S.fl.filter(x=>x!==k);render()});
+$("vsk").addEventListener("change",e=>{S.vsk=e.target.checked;render()});
+$("mvsk").addEventListener("change",e=>{S.mvsk=e.target.checked;render()});
+$("f").addEventListener("submit",e=>e.preventDefault());
+$("reset").addEventListener("click",()=>{S=JSON.parse(JSON.stringify(DEF));sync();render()});
+$("erindi").addEventListener("input",e=>{e.target.dataset.edited="1"});
+sync();render();
+}
+</script>
+</body>
+</html>
