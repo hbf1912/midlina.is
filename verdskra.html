@@ -235,7 +235,8 @@ function calc(){
   if(S.typ==="hus"){
     const raw=S.ibu*IBU,v=Math.min(IBUMAX,Math.max(IBUMIN,raw));
     rows.push([`${S.ibu} íbúðir × ${fmt(IBU)} kr.`+(raw<IBUMIN?" (lágmark)":raw>IBUMAX?" (hámark)":""),v]);
-    return {name:"Húsfélag",on:null,rows,total:v,inc:["Innheimta og greiðsla reikninga","Afstemming banka","Ársreikningur fyrir aðalfund"]};
+    if(S.sjalf)rows.push(["Afsláttur: húsfélagið greiðir reikninga sjálft",-SJALF]);
+    return {name:"Húsfélag",on:null,rows,total:rows.reduce((t,r)=>t+r[1],0),inc:["Innheimta húsgjalda","Greiðsla reikninga","Afstemming banka","Ársreikningur fyrir aðalfund"]};
   }
   if(S.typ==="fel"){k=P[0];rows.push(["Pakki: Félög",FEL]);if(S.lau>0)rows.push([`${S.lau} á launaskrá × ${fmt(LAUN)} kr.`,S.lau*LAUN]);if(S.sjalf)rows.push(["Afsláttur: viðskiptavinur greiðir reikninga sjálfur",-SJALF]);}
   else{
@@ -265,7 +266,7 @@ function render(){
   $("g-fl").classList.toggle("hidden",!biz);
   if(!biz)S.vsk=false;
   $("vsk").checked=S.vsk;
-  const pk=S.typ==="hus"?null:S.typ==="fel"?P[0]:S.typ==="ein"?P[1]:P.find(x=>x.id===(BAND[S.vel]||[])[1]);
+  const pk=S.typ==="hus"?{inc:["Greiðsla reikninga"]}:S.typ==="fel"?P[0]:S.typ==="ein"?P[1]:P.find(x=>x.id===(BAND[S.vel]||[])[1]);
   const canSjalf=!!(pk&&pk.inc.includes("Greiðsla reikninga"));
   $("g-sjalf").classList.toggle("hidden",!canSjalf);
   if(!canSjalf)S.sjalf=false;$("sjalf").checked=S.sjalf;
