@@ -83,6 +83,7 @@ input[type=number]{width:6.5em;font:inherit;font-size:16px;padding:10px;border:1
 .bar{height:4px;width:40px;background:#3D7EA6;border-radius:2px}
 .fld{display:flex;flex-direction:column;gap:6px}
 .fld label{font-size:14px;font-weight:500}
+.fld input::placeholder,.fld textarea::placeholder{color:#8A9296}
 .fld input,.fld textarea{border:1px solid #C9CED3;border-radius:10px;padding:0 14px;font-size:16px;font-family:inherit;color:#2E3233}
 .fld input{height:48px}
 .fld textarea{padding:12px 14px;resize:vertical;line-height:1.5}
@@ -192,8 +193,10 @@ input[type=number]{width:6.5em;font:inherit;font-size:16px;padding:10px;border:1
 <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
 <div class="fld"><label for="nafn">Nafn</label><input id="nafn" name="nafn" type="text" required autocomplete="name"></div>
 <div class="fld"><label for="fyrirtaeki">Fyrirtæki eða félag</label><input id="fyrirtaeki" name="fyrirtaeki" type="text" autocomplete="organization"></div>
+<div class="fld"><label for="kennitala">Kennitala</label><input id="kennitala" name="kennitala" type="text" inputmode="numeric" pattern="[0-9]{6}-?[0-9]{4}" maxlength="11" placeholder="000000-0000" title="Kennitala, 10 tölustafir"></div>
 <div class="fld"><label for="netfang">Netfang</label><input id="netfang" name="email" type="email" required autocomplete="email"></div>
 <div class="fld"><label for="erindi">Erindi</label><textarea id="erindi" name="erindi" rows="8" required></textarea></div>
+<div class="fld"><label for="annad">Annað sem gott er að við vitum</label><textarea id="annad" name="annad" rows="4" placeholder="T.d. núverandi bókhaldskerfi, hvenær þú vilt byrja, hvort bókhaldið sé uppfært eða hvort eitthvað sérstakt þurfi að skoða"></textarea></div>
 <button type="submit" class="btn" style="align-self:flex-start">Senda</button>
 </form>
 </div></section>
