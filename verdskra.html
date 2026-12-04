@@ -141,7 +141,7 @@ input[type=number]{width:6.5em;font:inherit;font-size:16px;padding:10px;border:1
 
   <fieldset id="g-lau">
     <label class="lab" for="lau">Launþegar</label>
-    <div class="step"><button type="button" data-d="-1" aria-label="Fækka launþegum">−</button><input type="number" id="lau" min="0" max="200" value="2"><button type="button" data-d="1" aria-label="Fjölga launþegum">+</button></div>
+    <div class="step"><button type="button" data-d="-1" aria-label="Fækka launþegum">−</button><input type="number" id="lau" min="0" max="200" value="1"><button type="button" data-d="1" aria-label="Fjölga launþegum">+</button></div>
   </fieldset>
 
   <fieldset>
@@ -217,9 +217,9 @@ const FL=[["kas","Kassakerfi eða posar sem þarf að stemma við banka",6900],[
 const PAP=.2;
 const $=id=>document.getElementById(id);
 const fmt=n=>Math.round(n).toLocaleString("de-DE");
-const DEF={typ:"ehf",vel:6,lau:2,ibu:12,vsk:true,mvsk:false,fl:[]};
+const DEF={typ:"ehf",vel:6,lau:1,ibu:12,vsk:true,mvsk:false,fl:[]};
 let S=JSON.parse(JSON.stringify(DEF));
-try{const s=JSON.parse(localStorage.getItem("midlina-verdskra")||"null");if(s)S=Object.assign(S,s)}catch(e){}
+try{const s=JSON.parse(localStorage.getItem("midlina-verdskra2")||"null");if(s)S=Object.assign(S,s)}catch(e){}
 $("fl").innerHTML=FL.map(f=>`<label class="tog"><input type="checkbox" data-fl="${f[0]}"> ${f[1]}</label>`).join("");
 
 function calc(){
@@ -288,7 +288,7 @@ function mail(s){
   const t=$("erindi");if(t&&!t.dataset.edited){t.value="Ég óska eftir tilboði í bókhaldsþjónustu.\n\nNiðurstaða reiknivélar: "+s+"\n"+b}
   $("efni").value="Tilboðsbeiðni: "+s;
 }
-function save(){try{localStorage.setItem("midlina-verdskra",JSON.stringify(S))}catch(e){}}
+function save(){try{localStorage.setItem("midlina-verdskra2",JSON.stringify(S))}catch(e){}}
 function sync(){
   document.querySelector(`input[name=typ][value=${S.typ}]`).checked=true;
   document.querySelector(`input[name=vel][value="${S.vel}"]`).checked=true;
