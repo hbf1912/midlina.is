@@ -125,6 +125,7 @@ input[type=number]{width:6.5em;font:inherit;font-size:16px;padding:10px;border:1
       <input type="radio" name="leid" id="l-ask" value="ask" checked><label for="l-ask">Bókhald í áskrift<span>Við sjáum um bókhaldið</span></label>
       <input type="radio" name="leid" id="l-ars" value="ars"><label for="l-ars">Aðeins ársreikningur<span>Þú færir bókhaldið sjálf(ur)</span></label>
     </div>
+    <p class="hint hidden" id="h-dorm" style="margin:10px 0 0">Félag ekki í rekstri? Veldu <b>Aðeins ársreikningur</b> og hakaðu við að félagið sé ekki í rekstri. Ársreikningur og skattframtal kosta þá 54.900 kr. á ári án vsk. <button type="button" class="reset" id="go-dorm" style="padding:0 0 0 4px">Velja það</button></p>
     <label class="tog hidden" id="g-dorm" style="margin-top:8px"><input type="checkbox" id="dorm"> Félagið er ekki í rekstri (engar hreyfingar á árinu)</label>
   </fieldset>
 
@@ -285,6 +286,7 @@ function render(){
   const canGreid=!!(pk&&(S.typ==="ein"||S.typ==="ehf")&&!pk.inc.includes("Greiðsla reikninga"));
   $("g-greid").classList.toggle("hidden",!canGreid);
   if(!canGreid)S.greid=false;$("greid").checked=S.greid;
+  $("h-dorm").classList.toggle("hidden",!(S.leid==="ask"&&S.typ==="ehf"));
   const ars=S.leid==="ars";
   $("g-dorm").classList.toggle("hidden",!(ars&&S.typ==="ehf"));if(!(ars&&S.typ==="ehf"))S.dorm=false;$("dorm").checked=S.dorm;
   if(ars){["g-lau","g-vsk","g-fl","g-sjalf","g-greid"].forEach(i=>$(i).classList.add("hidden"));$("g-vel").classList.toggle("hidden",!biz||S.dorm);$("g-mvsk").classList.remove("hidden");return renderArs(m,vl);}
@@ -359,6 +361,7 @@ $("vsk").addEventListener("change",e=>{S.vsk=e.target.checked;render()});
 $("mvsk").addEventListener("change",e=>{S.mvsk=e.target.checked;render()});
 $("leid").addEventListener("change",e=>{S.leid=e.target.value;render()});
 $("dorm").addEventListener("change",e=>{S.dorm=e.target.checked;render()});
+$("go-dorm").addEventListener("click",()=>{S.leid="ars";S.dorm=true;sync();render()});
 $("sjalf").addEventListener("change",e=>{S.sjalf=e.target.checked;render()});
 $("greid").addEventListener("change",e=>{S.greid=e.target.checked;render()});
 $("f").addEventListener("submit",e=>e.preventDefault());
