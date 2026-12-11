@@ -180,7 +180,7 @@ input[type=number]{width:6.5em;font:inherit;font-size:16px;padding:10px;border:1
     <ul class="inc" id="inc"></ul>
     <div class="cta"><a class="btn" id="mail" href="#tilbod">Óska eftir tilboði</a></div>
     <p class="note"><b>Ekki innifalið:</b> vinna vegna fyrri tímabila og kostnaður vegna bókhaldskerfa (t.d. áskrift að Payday, DK, Reglu eða Business Central).</p>
-    <p class="note">Verðin eru áætlun án virðisaukaskatts, ekki bindandi tilboð. Endanlegt verð er staðfest í þjónustusamningi.</p>
+    <p class="note">Verðin eru áætlun <span id="vsknote">án virðisaukaskatts</span>, ekki bindandi tilboð. Endanlegt verð er staðfest í þjónustusamningi.</p>
   </div>
 </section>
 </div>
@@ -255,8 +255,8 @@ function calc(){
     if(S.typ==="ein"){k=P[1];base=EIN[S.vel];}else{const bd=BAND[S.vel];k=P.find(x=>x.id===bd[1]);base=bd[2];fra=!!bd[3];}
     rows.push([`Pakki: ${k.n}, velta ${BAND[S.vel][0]} á ári`,base]);
     if(S.lau>1)rows.push([`${S.lau-1} á launaskrá umfram einn × ${fmt(LAUN)} kr.`,(S.lau-1)*LAUN]);
-    if(!S.vsk)rows.push(["Afsláttur: ekki VSK-skylt",-(S.typ==="ein"?NOVATEIN:NOVAT)]);
     if(!S.vsk&&S.lau<1)rows.push(["Afsláttur: ekki VSK-skylt og enginn á launaskrá",-NOVAT0]);
+    else if(!S.vsk)rows.push(["Afsláttur: ekki VSK-skylt",-(S.typ==="ein"?NOVATEIN:NOVAT)]);
     if(S.greid&&!k.inc.includes("Greiðsla reikninga"))rows.push(["Greiðsla reikninga",SJALF]);
     if(S.sjalf&&k.inc.includes("Greiðsla reikninga"))rows.push(["Afsláttur: viðskiptavinur greiðir reikninga sjálfur",-SJALF]);
     if(S.typ==="ehf"&&k.id==="rek"&&S.lau>3)rows.push(["Fullur ársreikningur (fleiri en 3 á launaskrá)",FULL]);
@@ -270,6 +270,7 @@ function calc(){
 
 function render(){
   const m=S.mvsk?1+VSK:1,vl=S.mvsk?"með vsk.":"án vsk.";
+  $("vsknote").textContent=S.mvsk?"með 24% virðisaukaskatti":"án virðisaukaskatts";
   const biz=S.typ==="ein"||S.typ==="ehf";
   $("g-ibu").classList.toggle("hidden",S.typ!=="hus");
   $("g-vel").classList.toggle("hidden",!biz);
