@@ -18,6 +18,13 @@ html{scroll-behavior:smooth}
 body{margin:0;font-family:Inter,system-ui,sans-serif;color:#2E3233;background:#FFFFFF}
 a{color:#1F3A5F}a:hover{color:#14263F}
 input:focus,textarea:focus{outline:2px solid #3D7EA6;outline-offset:1px}
+.faq{border-bottom:1px solid #E3E6EA}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-size:18px;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:24px;font-weight:400;color:#3D7EA6;flex:none}
+.faq[open] summary::after{content:"–"}
+.faq p{margin:0 0 20px;font-size:17px;line-height:1.6;color:#5C6658;max-width:680px}
+.faq summary:focus-visible{outline:2px solid #3D7EA6;outline-offset:2px}
 @media (max-width:640px){
   .hero-h1{font-size:38px !important}
   .sec{padding-top:56px !important;padding-bottom:56px !important}
@@ -62,6 +69,110 @@ input:focus,textarea:focus{outline:2px solid #3D7EA6;outline-offset:1px}
   "name": "Heiður Björk Friðbjörnsdóttir"
  },
  "taxID": "571126-0790"
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Hvað kostar bókhaldið?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bókhald í áskrift er á föstu mánaðarverði sem fer eftir tegund reksturs, veltu og fjölda á launaskrá. Ársreikningur og skattframtal eru innifalin. Þú sérð verðið strax í reiknivélinni á verðskrársíðunni."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hvað er ekki innifalið?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Áskrift að bókhaldskerfi, til dæmis Payday, DK, Reglu eða Business Central, og vinna vegna fyrri tímabila. Vinna umfram pakka er alltaf borin undir þig áður en hún er unnin."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Er binditími?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nei, en uppsagnarfrestur er þrír mánuðir."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hvaða bókhaldskerfi notið þið?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Við vinnum í Payday, DK, Reglu og Business Central. Ef þú ert þegar með kerfi höldum við áfram í því. Ef ekki, ráðleggjum við þér um hvað hentar."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Get ég skipt um bókara á miðju ári?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Já. Við tökum við stöðunni frá fyrri bókara, förum yfir hana og höldum áfram þaðan. Ef eitthvað vantar í fyrri tímabil látum við þig vita og gerum tilboð í þá vinnu sérstaklega."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hvernig sendi ég kvittanir og reikninga?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Með tölvupósti eða beint inn í bókhaldskerfið, til dæmis með því að taka mynd í Payday-appinu. Rafrænir reikningar berast sjálfkrafa."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Get ég greitt reikningana sjálf(ur)?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Já. Greiðsla reikninga er aukaþjónusta, svo mánaðarverðið er lægra ef þú sérð um hana sjálf(ur)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ég færi bókhaldið sjálf(ur). Getið þið séð um ársreikninginn?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Já. Veldu „Aðeins ársreikningur“ í reiknivélinni. Fyrir félag sem er ekki í rekstri kosta ársreikningur og skattframtal 54.900 kr. á ári án vsk."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Sjáið þið um húsfélög og félagasamtök?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Já. Við sjáum um greiðslu reikninga, yfirlit til stjórnar eða gjaldkera, ársreikning og aðstoð við aðalfund. Fyrir húsfélög er grunngjald og verð á íbúð."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hvernig höfum við samskipti?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Með tölvupósti og síma, og á fundi þegar þörf er á. Þú færð svar innan eins virks dags."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hvar starfið þið?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Við þjónum fyrirtækjum og félögum á höfuðborgarsvæðinu og á Reykjanesi. Flest mál leysast án þess að hittast, svo staðsetning skiptir minna máli."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hver ber ábyrgð á bókhaldinu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ábyrgð á bókhaldi og skilum liggur áfram hjá stjórn og stjórnendum félagsins. Við sjáum um vinnuna og skilin, en þú þarft að láta okkur fá gögnin tímanlega."
+   }
+  }
+ ]
 }
 </script>
 </head>
@@ -113,6 +224,23 @@ input:focus,textarea:focus{outline:2px solid #3D7EA6;outline-offset:1px}
 <div style="flex: 999 1 420px; display: flex; flex-direction: column; gap: 16px"><div style="font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #2F6A8F">Um Miðlínu</div><h2 style="margin: 0; font-size: 34px; font-weight: 700">Heiður Björk Friðbjörnsdóttir</h2><div style="font-size: 16px; color: #5C6658">Stofnandi</div><p style="margin: 0; font-size: 17px; line-height: 1.7">Heiður stýrði fjármálum Samkaupa í rúm sex ár og leiddi þar fjármál og bókhald, upplýsingatækni, viðskiptagreind og rekstrareftirlit. Hún var starfandi forstjóri félagsins árið 2025 í gegnum eigendaskipti. Áður starfaði hún í meira en áratug á fjármálamarkaði, meðal annars við fjármögnun og greiningar. Heiður er viðskiptafræðingur frá Háskólanum í Reykjavík, með MBA-gráðu frá Háskóla Íslands og með próf í verðbréfaviðskiptum.</p><p style="margin: 0; font-size: 17px; line-height: 1.7">Með henni starfa reyndir sérfræðingar með bakgrunn í bókhaldi og uppgjörum úr verslun og þjónustu, fjarskiptum, sjávarútvegi og félagasamtökum. Hópurinn hefur einnig reynslu af innleiðingu fjárhagskerfa og umbótum á ferlum.</p></div>
 </div></section>
 
+<section id="spurningar" style="border-top: 1px solid #E3E6EA"><div class="sec" style="max-width: 820px; margin: 0 auto; padding: 96px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 32px">
+<h2 style="margin: 0; font-size: 38px; font-weight: 700; letter-spacing: -0.01em">Algengar spurningar</h2>
+<div>
+<details class="faq"><summary>Hvað kostar bókhaldið?</summary><p>Bókhald í áskrift er á föstu mánaðarverði sem fer eftir tegund reksturs, veltu og fjölda á launaskrá. Ársreikningur og skattframtal eru innifalin. Þú sérð verðið strax í <a href="verdskra.html">reiknivélinni á verðskrársíðunni</a>.</p></details>
+<details class="faq"><summary>Hvað er ekki innifalið?</summary><p>Áskrift að bókhaldskerfi, til dæmis Payday, DK, Reglu eða Business Central, og vinna vegna fyrri tímabila. Vinna umfram pakka er alltaf borin undir þig áður en hún er unnin.</p></details>
+<details class="faq"><summary>Er binditími?</summary><p>Nei, en uppsagnarfrestur er þrír mánuðir.</p></details>
+<details class="faq"><summary>Hvaða bókhaldskerfi notið þið?</summary><p>Við vinnum í Payday, DK, Reglu og Business Central. Ef þú ert þegar með kerfi höldum við áfram í því. Ef ekki, ráðleggjum við þér um hvað hentar.</p></details>
+<details class="faq"><summary>Get ég skipt um bókara á miðju ári?</summary><p>Já. Við tökum við stöðunni frá fyrri bókara, förum yfir hana og höldum áfram þaðan. Ef eitthvað vantar í fyrri tímabil látum við þig vita og gerum tilboð í þá vinnu sérstaklega.</p></details>
+<details class="faq"><summary>Hvernig sendi ég kvittanir og reikninga?</summary><p>Með tölvupósti eða beint inn í bókhaldskerfið, til dæmis með því að taka mynd í Payday-appinu. Rafrænir reikningar berast sjálfkrafa.</p></details>
+<details class="faq"><summary>Get ég greitt reikningana sjálf(ur)?</summary><p>Já. Greiðsla reikninga er aukaþjónusta, svo mánaðarverðið er lægra ef þú sérð um hana sjálf(ur).</p></details>
+<details class="faq"><summary>Ég færi bókhaldið sjálf(ur). Getið þið séð um ársreikninginn?</summary><p>Já. Veldu „Aðeins ársreikningur“ í reiknivélinni. Fyrir félag sem er ekki í rekstri kosta ársreikningur og skattframtal 54.900 kr. á ári án vsk.</p></details>
+<details class="faq"><summary>Sjáið þið um húsfélög og félagasamtök?</summary><p>Já. Við sjáum um greiðslu reikninga, yfirlit til stjórnar eða gjaldkera, ársreikning og aðstoð við aðalfund. Fyrir húsfélög er grunngjald og verð á íbúð.</p></details>
+<details class="faq"><summary>Hvernig höfum við samskipti?</summary><p>Með tölvupósti og síma, og á fundi þegar þörf er á. Þú færð svar innan eins virks dags.</p></details>
+<details class="faq"><summary>Hvar starfið þið?</summary><p>Við þjónum fyrirtækjum og félögum á höfuðborgarsvæðinu og á Reykjanesi. Flest mál leysast án þess að hittast, svo staðsetning skiptir minna máli.</p></details>
+<details class="faq"><summary>Hver ber ábyrgð á bókhaldinu?</summary><p>Ábyrgð á bókhaldi og skilum liggur áfram hjá stjórn og stjórnendum félagsins. Við sjáum um vinnuna og skilin, en þú þarft að láta okkur fá gögnin tímanlega.</p></details>
+</div>
+</div></section>
 <section id="samband" style="background: #F3F4F1"><div class="sec" style="max-width: 1120px; margin: 0 auto; padding: 96px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 56px">
 <div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 20px"><h2 style="margin: 0; font-size: 38px; font-weight: 700">Hafa samband</h2><p style="margin: 0; font-size: 18px; line-height: 1.6; color: #5C6658">Segðu okkur frá stöðunni og við finnum leið sem hentar. Fyrsta spjall er án skuldbindingar.</p><div style="display: flex; flex-direction: column; gap: 10px; font-size: 17px"><a href="mailto:heidur@midlina.is" style="color: #2E3233">heidur@midlina.is</a><a href="tel:+3548699266" style="color: #2E3233">869-9266</a></div></div>
 <form action="https://api.web3forms.com/submit" method="POST" style="flex: 999 1 420px; background: #FFFFFF; border: 1px solid #E3E6EA; border-radius: 16px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
@@ -128,6 +256,6 @@ input:focus,textarea:focus{outline:2px solid #3D7EA6;outline-offset:1px}
 </div></section>
 </main>
 
-<footer style="border-top: 1px solid #E3E6EA"><div style="max-width: 1120px; margin: 0 auto; padding: 28px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px"><div style="display: flex; align-items: center; gap: 8px"><svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><line x1="16" y1="17" x2="48" y2="17" stroke="#2E3233" stroke-width="6" stroke-linecap="round"></line><line x1="5" y1="32" x2="59" y2="32" stroke="#3D7EA6" stroke-width="6" stroke-linecap="round"></line><line x1="16" y1="47" x2="48" y2="47" stroke="#2E3233" stroke-width="6" stroke-linecap="round"></line></svg><div style="display: flex; flex-direction: column; gap: 4px"><div style="font-weight: 600; font-size: 20px; line-height: 1; letter-spacing: -0.01em">Miðlína</div><div style="font-weight: 500; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: #5C6658">Fjármálaþjónusta</div></div></div><div style="font-size: 13px; color: #5C6658">Miðlína ehf. · kt. 571126-0790</div></div></footer>
+<footer style="border-top: 1px solid #E3E6EA"><div style="max-width: 1120px; margin: 0 auto; padding: 28px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px"><div style="display: flex; align-items: center; gap: 8px"><svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><line x1="16" y1="17" x2="48" y2="17" stroke="#2E3233" stroke-width="6" stroke-linecap="round"></line><line x1="5" y1="32" x2="59" y2="32" stroke="#3D7EA6" stroke-width="6" stroke-linecap="round"></line><line x1="16" y1="47" x2="48" y2="47" stroke="#2E3233" stroke-width="6" stroke-linecap="round"></line></svg><div style="display: flex; flex-direction: column; gap: 4px"><div style="font-weight: 600; font-size: 20px; line-height: 1; letter-spacing: -0.01em">Miðlína</div><div style="font-weight: 500; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: #5C6658">Fjármálaþjónusta</div></div></div><div style="font-size: 13px; color: #5C6658">Miðlína ehf. · kt. 571126-0790 · <a href="personuvernd.html" style="color: #5C6658">Persónuvernd</a></div></div></footer>
 </body>
 </html>
