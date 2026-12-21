@@ -96,6 +96,17 @@ input[type=number]{width:6.5em;font:inherit;font-size:16px;padding:10px;border:1
 @media (max-width:640px){h1{font-size:36px}h2{font-size:28px}.sec{padding-top:52px;padding-bottom:52px}.nav{gap:16px !important}.nav a.lnk{display:none}.panel,.out{padding:20px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
+
+/* Tillaga: fyrirsagnir og miðlínan sem stef */
+h1,h2{font-family:Lora,Georgia,serif;font-weight:600 !important;letter-spacing:-0.01em !important}
+.ml::before{content:"";display:block;width:48px;height:3px;border-radius:2px;background:#3D7EA6;margin-bottom:20px}
+.ml-dark::before{background:#7FB6D9}
+.bars{margin:0;padding:0;list-style:none}
+.bars li{display:flex;align-items:center;gap:12px}
+.bars li::before{content:"";flex:none;width:16px;height:3px;border-radius:2px;background:#3D7EA6}
+.cols2{columns:2;column-gap:32px}
+.cols2 li{break-inside:avoid;margin-bottom:10px}
+@media (max-width:640px){.cols2{columns:1}.dk-row span{display:none}}
 /* Valmynd í síma */
 .menu-btn{display:none}
 @media (max-width:640px){

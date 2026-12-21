@@ -29,6 +29,17 @@ a{color:#1F3A5F}a:hover{color:#14263F}
 .upd{margin-top:40px !important;font-size:14px !important;color:#5C6658 !important;font-style:italic}
 @media (max-width:640px){.nav a.lnk{display:none}.doc h1{font-size:30px}.doc{padding-top:44px}}
 
+
+/* Tillaga: fyrirsagnir og miðlínan sem stef */
+h1,h2{font-family:Lora,Georgia,serif;font-weight:600 !important;letter-spacing:-0.01em !important}
+.ml::before{content:"";display:block;width:48px;height:3px;border-radius:2px;background:#3D7EA6;margin-bottom:20px}
+.ml-dark::before{background:#7FB6D9}
+.bars{margin:0;padding:0;list-style:none}
+.bars li{display:flex;align-items:center;gap:12px}
+.bars li::before{content:"";flex:none;width:16px;height:3px;border-radius:2px;background:#3D7EA6}
+.cols2{columns:2;column-gap:32px}
+.cols2 li{break-inside:avoid;margin-bottom:10px}
+@media (max-width:640px){.cols2{columns:1}.dk-row span{display:none}}
 /* Valmynd í síma */
 .menu-btn{display:none}
 @media (max-width:640px){
